@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTOVERSE - 글로벌 트렌드 자동차용품</title>
+<meta name="description" content="전기차 용품, 스마트 블랙박스, 차박 캠핑까지. 전 세계 트렌드 자동차용품을 모아 보고 다른 쇼핑몰과 가격을 비교하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚗%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0b0d12;--panel:#151922;--panel2:#1c2230;--fg:#eef1f7;--mut:#8b93a7;--ac:#22d3ee;--ac2:#a78bfa;--hot:#ff5a5f;--bd:#2a3144}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--fg)}
+  button{font:inherit;cursor:pointer;color:inherit}
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);
+      display:flex;align-items:center;gap:16px;padding:14px 22px;flex-wrap:wrap}
+  .logo{font-weight:900;font-size:1.4rem;letter-spacing:.08em}
+  .logo span{color:var(--ac)}
+  .search{flex:1;min-width:180px}
+  .search input{width:100%;padding:10px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--panel);color:var(--fg);font:inherit}
+  .cartbtn{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#06121a;border:0;border-radius:999px;padding:10px 18px;font-weight:800}
+  /* 히어로 */
+  .hero{position:relative;overflow:hidden;padding:70px 22px 60px;text-align:center;
+        background:radial-gradient(circle at 20% 0%,rgba(34,211,238,.25),transparent 50%),radial-gradient(circle at 85% 30%,rgba(167,139,250,.25),transparent 50%)}
+  .hero h1,.hero p{word-break:keep-all}
+  @media(max-width:600px){.search{order:3;flex-basis:100%}.hero{padding:48px 16px 44px}}
+  .hero h1{font-size:clamp(2rem,6vw,4rem);margin:0 0 12px;letter-spacing:-.03em;line-height:1.1}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--mut);max-width:560px;margin:0 auto 22px}
+  .car{font-size:5rem;display:inline-block;animation:drive 4s ease-in-out infinite}
+  @keyframes drive{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+  .cta{background:var(--fg);color:#000;border:0;border-radius:999px;padding:12px 26px;font-weight:800}
+  /* 차량 타입 */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  .types{display:flex;gap:10px;justify-content:center;margin:-10px 0 30px;flex-wrap:wrap}
+  .type{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:10px 18px;font-weight:700}
+  .type.on{border-color:var(--ac);box-shadow:0 0 0 2px rgba(34,211,238,.3);color:var(--ac)}
+  h2.sec{font-size:1.5rem;margin:36px 0 14px}
+  /* 트렌드 카드 */
+  .trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .tr{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:18px;transition:.2s}
+  .tr:hover{border-color:var(--ac);transform:translateY(-3px)}
+  .tr .ic{font-size:2rem}
+  .tr h3{margin:8px 0 4px;font-size:1.05rem}
+  .tr p{margin:0;color:var(--mut);font-size:.88rem}
+  .tr .fl{display:inline-block;margin-top:8px;font-size:.75rem;background:var(--panel2);padding:3px 9px;border-radius:99px}
+  /* 필터 */
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .chip{background:var(--panel);border:1px solid var(--bd);border-radius:999px;padding:7px 15px;font-weight:600}
+  .chip.on{background:var(--ac);color:#06121a;border-color:var(--ac)}
+  select{margin-left:auto;background:var(--panel);color:var(--fg);border:1px solid var(--bd);border-radius:10px;padding:8px;font:inherit}
+  /* 상품 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .p{background:var(--panel);border:1px solid var(--bd);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .p:hover{border-color:var(--ac);transform:translateY(-4px);box-shadow:0 12px 30px rgba(34,211,238,.12)}
+  .img svg.art{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s}
+  .p:hover .img svg.art{transform:scale(1.07)}
+  .img{height:170px;display:grid;place-items:center;font-size:4.6rem;position:relative;background:linear-gradient(135deg,var(--panel2),#10141c)}
+  .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .badge,.ev{z-index:2}
+  .badge{position:absolute;top:10px;left:10px;font-size:.7rem;padding:3px 9px;border-radius:99px;background:var(--hot);font-weight:800}
+  .ev{position:absolute;top:10px;right:10px;font-size:.7rem;padding:3px 9px;border-radius:99px;background:rgba(34,211,238,.18);color:var(--ac);font-weight:700}
+  .info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .info h3{margin:0;font-size:1rem}
+  .meta{font-size:.8rem;color:var(--mut)}
+  .price{font-weight:900;font-size:1.15rem;margin-top:auto}
+  .price s{font-weight:400;color:var(--mut);font-size:.85rem;margin-left:6px}
+  .add{background:var(--panel2);border:1px solid var(--bd);border-radius:12px;padding:9px;font-weight:700}
+  .add:hover{background:var(--ac);color:#06121a;border-color:var(--ac)}
+  .empty{text-align:center;padding:40px;color:var(--mut)}
+  /* 장바구니 */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--panel);border-left:1px solid var(--bd);z-index:50;
+          transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--bd);font-weight:800;font-size:1.15rem}
+  .items{flex:1;overflow:auto;padding:12px 16px;display:grid;gap:10px;align-content:start}
+  .it{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;background:var(--panel2);border-radius:14px;padding:10px}
+  .it .e{font-size:2rem;text-align:center}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .qty button{width:26px;height:26px;border:1px solid var(--bd);border-radius:8px;background:var(--panel);font-weight:800}
+  .df{padding:16px;border-top:1px solid var(--bd);display:grid;gap:8px}
+  .row{display:flex;justify-content:space-between}
+  .total{font-size:1.15rem;font-weight:900}
+  .x{background:none;border:0;font-size:1.3rem}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}
+  .scrim.on{display:block}
+  .modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;background:rgba(0,0,0,.65);padding:16px}
+  .modal.on{display:grid}
+  .mbox{background:var(--panel);border:1px solid var(--bd);border-radius:22px;padding:24px;width:min(440px,100%);display:grid;gap:10px}
+  .mbox input{padding:11px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--panel2);color:var(--fg)}
+  .cmp{background:transparent;border:1px dashed var(--ac);color:var(--ac);border-radius:12px;padding:8px;font-weight:700;font-size:.88rem}
+  .cmp:hover{background:rgba(34,211,238,.12)}
+  .cbox{width:min(560px,100%)}
+  .ctable{width:100%;border-collapse:collapse;font-size:.92rem}
+  .ctable th{color:var(--mut);font-weight:600;text-align:left;padding:6px 4px;font-size:.78rem}
+  .ctable td{padding:8px 4px;border-top:1px solid var(--bd);vertical-align:middle}
+  .ctable input{width:110px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--panel2);color:var(--fg);font:inherit}
+  .ctable a{color:var(--ac);text-decoration:none;font-size:.82rem;white-space:nowrap}
+  .ctable tr.best td{background:rgba(34,211,238,.1)}
+  .ctable tr.me td{font-weight:800}
+  .up{color:var(--hot)} .down{color:#4ade80}
+  .note{font-size:.78rem;color:var(--mut);line-height:1.5}
+  .verdict{padding:10px 12px;border-radius:12px;background:var(--panel2);font-weight:700}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ac);color:#06121a;font-weight:700;padding:10px 18px;border-radius:12px;z-index:70;transition:.3s}
+  .toast.on{transform:translateX(-50%)}
+  footer{border-top:1px solid var(--bd);text-align:center;padding:30px 16px;margin-top:50px;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="bgS" cx=".5" cy=".35" r=".85"><stop offset="0" stop-color="#2f3a57"/><stop offset="1" stop-color="#0d1119"/></radialGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5470"/><stop offset=".5" stop-color="#262d40"/><stop offset="1" stop-color="#121722"/></linearGradient>
+  <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fc"/><stop offset=".55" stop-color="#b3bccd"/><stop offset="1" stop-color="#7d869b"/></linearGradient>
+  <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3cad9"/></linearGradient>
+  <linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".45" stop-color="#e02f3b"/><stop offset="1" stop-color="#8f1420"/></linearGradient>
+  <radialGradient id="gg" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#6fdcff"/><stop offset=".35" stop-color="#0f4a6e"/><stop offset="1" stop-color="#02070d"/></radialGradient>
+</defs></svg>
+<nav>
+  <div class="logo">AUTO<span>VERSE</span></div>
+  <div class="search"><input id="q" placeholder="상품 검색 (예: 블랙박스, 충전기, 매트)"></div>
+  <button class="cartbtn" id="openCart">🛒 장바구니 <span id="cnt">0</span></button>
+</nav>
+
+<header class="hero">
+  <div class="car">🚗</div>
+  <h1>전 세계 드라이버가<br><em>지금 선택하는</em> 자동차용품</h1>
+  <p>전기차 충전, 스마트 블랙박스, 무선 카플레이, 감성 인테리어까지. 글로벌 트렌드만 골랐습니다.</p>
+  <button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">쇼핑 시작하기</button>
+</header>
+
+<div class="wrap">
+  <div class="types" id="types"></div>
+
+  <h2 class="sec">🌏 글로벌 자동차용품 트렌드</h2>
+  <div class="trends" id="trends"></div>
+
+  <h2 class="sec" id="shop">🛍️ 전체 상품</h2>
+  <div class="bar" id="cats"></div>
+  <div class="bar"><b id="result"></b>
+    <select id="sort"><option value="pop">인기순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center;margin:22px 0"><button class="chip" id="more" style="padding:11px 28px;font-size:1rem">상품 더보기 ▾</button></div>
+</div>
+
+<footer><b>AUTOVERSE</b> · 데모 쇼핑몰 (실제 결제·배송 없음) · 상품과 가격은 예시 데이터입니다.</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh">🛒 장바구니 <button class="x" id="closeCart">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="row"><span>상품 합계</span><span id="sub">0원</span></div>
+    <div class="row"><span>배송비 (5만원 이상 무료)</span><span id="ship">0원</span></div>
+    <div class="row total"><span>총 결제금액</span><span id="tot">0원</span></div>
+    <button class="cta" id="checkout" style="width:100%">주문하기</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal">
+  <form class="mbox" id="order">
+    <h2 style="margin:0">📦 주문 정보</h2>
+    <input required placeholder="받는 분 이름" id="nm">
+    <input required placeholder="연락처" id="ph" inputmode="tel">
+    <input required placeholder="배송 주소" id="ad">
+    <input placeholder="쿠폰 코드 (DRIVE10)" id="cp">
+    <div class="row total"><span>결제 예정</span><span id="mt"></span></div>
+    <button class="cta" type="submit">주문 완료하기</button>
+    <button class="chip" type="button" id="cancel">취소</button>
+  </form>
+</div>
+<div class="modal" id="cmodal">
+  <div class="mbox cbox">
+    <div class="row"><h2 style="margin:0" id="ctitle">가격 비교</h2><button class="x" id="cclose">✕</button></div>
+    <table class="ctable">
+      <thead><tr><th>쇼핑몰</th><th>가격 (직접 입력 가능)</th><th>차이</th><th>실제 확인</th></tr></thead>
+      <tbody id="cbody"></tbody>
+    </table>
+    <div class="verdict" id="verdict"></div>
+    <div class="note">※ 처음 표시된 타사 가격은 <b>예시값</b>입니다. 오른쪽 "검색" 링크로 실제 가격을 확인한 뒤 입력하면 저장되고, 최저가가 자동으로 계산됩니다. 배송비·쿠폰·재고는 각 사이트마다 다를 수 있습니다.</div>
+    <button class="chip" id="creset">예시값으로 되돌리기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TRENDS = [
+  ["⚡","전기차(EV) 액세서리","충전 케이블, 휴대용 충전기, 전용 매트 수요가 전 세계에서 빠르게 늘고 있어요.","🌍 글로벌"],
+  ["📹","AI 스마트 블랙박스","4K 화질, 전후방 + 실내 녹화, 클라우드 연동이 기본이 되고 있어요.","🇰🇷 🇯🇵 인기"],
+  ["📱","무선 카플레이·안드로이드 오토","케이블 없는 연결 어댑터와 차량용 스크린이 인기예요.","🇺🇸 🇪🇺 인기"],
+  ["💡","앰비언트 라이트 인테리어","LED 무드 조명으로 내 차를 라운지처럼 꾸미는 감성 튜닝이에요.","🇰🇷 🇨🇳 인기"],
+  ["🌱","친환경·재활용 소재","재활용 소재 시트커버와 매트, 친환경 세차용품이 늘고 있어요.","🇪🇺 강세"],
+  ["🏕️","차박·캠핑 라이프","차량용 에어매트, 휴대용 파워뱅크, 캠핑 테이블이 꾸준히 성장 중이에요.","🌍 글로벌"]
+];
+const PRODUCTS = [
+  {id:1,n:"4K 전후방 AI 블랙박스",e:"📹",c:"블랙박스·전자",p:189000,o:229000,pop:98,t:"all",tag:"BEST"},
+  {id:2,n:"휴대용 EV 충전기 (7kW)",e:"🔌",c:"EV 용품",p:329000,pop:96,t:"ev",tag:"HOT"},
+  {id:3,n:"무선 카플레이 어댑터",e:"📱",c:"블랙박스·전자",p:59000,pop:94,t:"all",tag:"NEW"},
+  {id:4,n:"EV 충전 케이블 보관 가방",e:"👜",c:"EV 용품",p:29000,pop:75,t:"ev"},
+  {id:5,n:"앰비언트 LED 라이트 키트",e:"💡",c:"인테리어",p:39000,o:49000,pop:92,t:"all",tag:"SALE"},
+  {id:6,n:"친환경 재활용 소재 카매트",e:"🌱",c:"인테리어",p:89000,pop:80,t:"all"},
+  {id:7,n:"차량용 15W 무선 충전 거치대",e:"🔋",c:"블랙박스·전자",p:35000,pop:88,t:"all"},
+  {id:8,n:"EV 전용 트렁크 매트",e:"🧳",c:"EV 용품",p:69000,pop:78,t:"ev"},
+  {id:9,n:"차박 에어매트 (SUV용)",e:"🏕️",c:"캠핑·차박",p:99000,o:129000,pop:90,t:"all",tag:"SALE"},
+  {id:10,n:"휴대용 파워뱅크 1000Wh",e:"⚡",c:"캠핑·차박",p:359000,pop:86,t:"all"},
+  {id:11,n:"프리미엄 세라믹 코팅제",e:"✨",c:"세차·관리",p:45000,pop:84,t:"all"},
+  {id:12,n:"친환경 물없는 세차 키트",e:"🧼",c:"세차·관리",p:28000,pop:82,t:"all",tag:"ECO"},
+  {id:13,n:"스마트 타이어 공기압 센서",e:"🛞",c:"블랙박스·전자",p:49000,pop:85,t:"all"},
+  {id:14,n:"차량용 무선 청소기",e:"🧹",c:"세차·관리",p:55000,pop:79,t:"all"},
+  {id:15,n:"메모리폼 목쿠션 + 허리쿠션",e:"💺",c:"인테리어",p:32000,pop:72,t:"all"},
+  {id:16,n:"비상 점프스타터 + 안전 키트",e:"🧯",c:"안전·비상",p:79000,pop:87,t:"all"},
+  /* 블랙박스·전자 +7 */
+  {id:17,n:"2채널 FHD 가성비 블랙박스",e:"📹",c:"블랙박스·전자",p:99000,pop:89,t:"all"},
+  {id:18,n:"차량용 HUD 헤드업 디스플레이",e:"🖥️",c:"블랙박스·전자",p:79000,pop:83,t:"all",tag:"NEW"},
+  {id:19,n:"PD 65W 시거잭 초고속 충전기",e:"🔌",c:"블랙박스·전자",p:25000,pop:91,t:"all"},
+  {id:20,n:"후방 카메라 + 주차 보조 센서",e:"📷",c:"블랙박스·전자",p:69000,pop:81,t:"all"},
+  {id:21,n:"차량용 블루투스 FM 트랜스미터",e:"📻",c:"블랙박스·전자",p:19000,pop:74,t:"all"},
+  {id:22,n:"OBD2 차량 진단 스캐너 (앱 연동)",e:"🔧",c:"블랙박스·전자",p:39000,o:49000,pop:85,t:"all",tag:"SALE"},
+  {id:23,n:"10.26인치 무선 카플레이 스크린",e:"📺",c:"블랙박스·전자",p:159000,pop:88,t:"all",tag:"HOT"},
+  /* EV 용품 +7 */
+  {id:24,n:"V2L 외부 전력 어댑터",e:"🔋",c:"EV 용품",p:129000,pop:90,t:"ev",tag:"HOT"},
+  {id:25,n:"충전구 방수 커버 (EV 전용)",e:"🛡️",c:"EV 용품",p:12000,pop:70,t:"ev"},
+  {id:26,n:"홈 충전 월박스 벽걸이 거치대",e:"🏠",c:"EV 용품",p:35000,pop:76,t:"ev"},
+  {id:27,n:"EV 충전 케이블 5m (타입1/2)",e:"🔌",c:"EV 용품",p:89000,pop:93,t:"ev",tag:"BEST"},
+  {id:28,n:"EV 전용 저저항 타이어 보호 커버",e:"🛞",c:"EV 용품",p:55000,pop:68,t:"ev"},
+  {id:29,n:"충전 상태 표시 스마트 모니터",e:"📟",c:"EV 용품",p:45000,pop:79,t:"ev",tag:"NEW"},
+  {id:30,n:"EV 충전 카드 케이스 + 파우치",e:"💳",c:"EV 용품",p:9900,pop:66,t:"ev"},
+  /* 인테리어 +7 */
+  {id:31,n:"열선 + 통풍 시트커버",e:"💺",c:"인테리어",p:119000,pop:84,t:"all"},
+  {id:32,n:"차량용 공기청정기 (HEPA)",e:"🌬️",c:"인테리어",p:59000,pop:87,t:"all"},
+  {id:33,n:"카본 느낌 스티어링 휠 커버",e:"🎯",c:"인테리어",p:22000,pop:77,t:"all"},
+  {id:34,n:"차량용 디퓨저 (우디 시트러스)",e:"🌿",c:"인테리어",p:18000,pop:82,t:"all"},
+  {id:35,n:"무드 별빛 천장 LED 라이트",e:"🌌",c:"인테리어",p:42000,o:55000,pop:90,t:"all",tag:"SALE"},
+  {id:36,n:"센터콘솔 수납 정리함",e:"🗃️",c:"인테리어",p:26000,pop:73,t:"all"},
+  {id:37,n:"자외선 차단 암막 햇빛가리개",e:"☀️",c:"인테리어",p:16000,pop:78,t:"all"},
+  /* 캠핑·차박 +7 */
+  {id:38,n:"차량용 도킹 텐트 (테일게이트)",e:"⛺",c:"캠핑·차박",p:189000,pop:85,t:"all",tag:"NEW"},
+  {id:39,n:"접이식 캠핑 테이블 + 체어 세트",e:"🪑",c:"캠핑·차박",p:75000,pop:80,t:"all"},
+  {id:40,n:"차량용 미니 냉장고 (12V)",e:"🧊",c:"캠핑·차박",p:139000,pop:88,t:"all",tag:"HOT"},
+  {id:41,n:"차박 커튼 + 프라이버시 가림막",e:"🪟",c:"캠핑·차박",p:49000,pop:76,t:"all"},
+  {id:42,n:"휴대용 가스 스토브 + 코펠",e:"🍳",c:"캠핑·차박",p:54000,pop:72,t:"all"},
+  {id:43,n:"LED 캠핑 랜턴 (충전식)",e:"🏮",c:"캠핑·차박",p:28000,pop:83,t:"all"},
+  {id:44,n:"차량용 루프박스 (대용량)",e:"📦",c:"캠핑·차박",p:259000,o:299000,pop:69,t:"all",tag:"SALE"},
+  /* 세차·관리 +7 */
+  {id:45,n:"고압 세차 건 (무선)",e:"🚿",c:"세차·관리",p:89000,pop:86,t:"all"},
+  {id:46,n:"극세사 타월 10매 세트",e:"🧽",c:"세차·관리",p:15000,pop:81,t:"all"},
+  {id:47,n:"유막 제거제 + 발수 코팅 세트",e:"💧",c:"세차·관리",p:32000,pop:79,t:"all"},
+  {id:48,n:"가죽 시트 클리너 + 보호제",e:"🪑",c:"세차·관리",p:24000,pop:71,t:"all"},
+  {id:49,n:"휠·타이어 광택 클리너",e:"🛞",c:"세차·관리",p:14000,pop:67,t:"all"},
+  {id:50,n:"스크래치 제거 컴파운드",e:"🪄",c:"세차·관리",p:19000,pop:74,t:"all"},
+  {id:51,n:"실내 스팀 청소기 (휴대용)",e:"♨️",c:"세차·관리",p:79000,pop:77,t:"all",tag:"ECO"},
+  /* 안전·비상 +7 */
+  {id:52,n:"차량용 소화기 + 소화 스프레이",e:"🧯",c:"안전·비상",p:22000,pop:82,t:"all"},
+  {id:53,n:"안전삼각대 + 형광 조끼 세트",e:"🔺",c:"안전·비상",p:17000,pop:75,t:"all"},
+  {id:54,n:"유리 파쇄 + 안전벨트 커터",e:"🔨",c:"안전·비상",p:9900,pop:80,t:"all"},
+  {id:55,n:"차량용 응급처치 키트",e:"⛑️",c:"안전·비상",p:29000,pop:78,t:"all"},
+  {id:56,n:"스마트 어린이 카시트 알림 센서",e:"👶",c:"안전·비상",p:39000,pop:84,t:"all",tag:"NEW"},
+  {id:57,n:"자동 공기압 주입기 (휴대용)",e:"🫧",c:"안전·비상",p:49000,pop:89,t:"all"},
+  {id:58,n:"겨울 스노우 체인 (자동 장착형)",e:"❄️",c:"안전·비상",p:69000,pop:70,t:"all"}
+];
+const CATS = ["전체", ...new Set(PRODUCTS.map(p=>p.c))];
+const TYPES = [["all","🚘 전체 차량"],["ev","⚡ 전기차 전용"]];
+const FREE=50000, SHIP=3000;
+const $=s=>document.querySelector(s);
+const won=n=>n.toLocaleString("ko-KR")+"원";
+let cat="전체", type="all", cart={};
+try{cart=JSON.parse(localStorage.getItem("carcart")||"{}")}catch(e){cart={}}
+
+TRENDS.forEach(([i,t,d,f])=>{
+  const el=document.createElement("div"); el.className="tr";
+  el.innerHTML=`<div class="ic">${i}</div><h3>${t}</h3><p>${d}</p><span class="fl">${f}</span>`;
+  $("#trends").append(el);
+});
+let limit=12;                       // 한 번에 보여줄 상품 수
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};   // 저장소가 막혀도 동작
+function sync(){
+  [...$("#types").children].forEach((b,i)=>b.classList.toggle("on",TYPES[i][0]===type));
+  [...$("#cats").children].forEach(b=>b.classList.toggle("on",b.textContent===cat));
+}
+TYPES.forEach(([k,l])=>{
+  const b=document.createElement("button"); b.className="type"+(k===type?" on":""); b.textContent=l;
+  b.onclick=()=>{type=k;cat="전체";limit=12;sync();render()};      // 전기차 전용 선택 시 카테고리는 전체로
+  $("#types").append(b);
+});
+CATS.forEach(c=>{
+  const b=document.createElement("button"); b.className="chip"+(c===cat?" on":""); b.textContent=c;
+  b.onclick=()=>{cat=c;if(type==="ev"&&c!=="전체"&&c!=="EV 용품")type="all";limit=12;sync();render()};
+  $("#cats").append(b);
+});
+
+/* ===== 상품 일러스트 (SVG) ===== */
+const ACC={"블랙박스·전자":"#22d3ee","EV 용품":"#4ade80","인테리어":"#a78bfa","캠핑·차박":"#fb923c","세차·관리":"#38bdf8","안전·비상":"#ff5a5f"};
+const KINDS=[
+  [/스티어링/,"wheel"],[/알림 센서/,"sensor"],[/2채널/,"cam2"],[/후방 카메라/,"rearcam"],[/블랙박스|카메라/,"cam"],
+  [/소화기/,"ext"],[/삼각대/,"tri"],[/타월/,"towel"],[/파쇄/,"hammer"],
+  [/응급처치/,"firstaid"],[/루프박스/,"roofbox"],[/스토브/,"stove"],[/정리함/,"organizer"],[/카드 케이스/,"card"],
+  [/세차 키트/,"bucket"],[/컴파운드/,"jar"],[/공기청정/,"purifier"],[/디퓨저/,"diffuser"],[/클리너|코팅|제거/,"bottle"],
+  [/세차 건/,"pwgun"],[/주입기/,"inflator"],[/청소기/,"vac"],
+  [/HUD/,"hud"],[/모니터/,"gauge"],[/스크린/,"screen"],
+  [/별빛/,"stars"],[/앰비언트/,"strip"],[/LED|랜턴/,"light"],
+  [/텐트/,"tent"],[/냉장고/,"cooler"],[/테이블/,"table"],
+  [/에어매트/,"airbed"],[/커튼|가리개/,"curtain"],[/매트/,"mat"],
+  [/목쿠션/,"pillow"],[/시트|쿠션/,"seat"],
+  [/공기압 센서/,"sensor"],[/체인/,"chain"],[/타이어/,"tire"],
+  [/OBD/,"obd"],[/V2L/,"v2l"],[/EV 충전기/,"evbox"],[/점프스타터/,"jump"],[/파워뱅크/,"power"],
+  [/가방|키트|파우치/,"bag"],
+  [/월박스/,"wallbox"],[/거치대/,"mount"],[/어댑터/,"dongle"],[/케이블/,"cable"],[/시거잭|트랜스미터|충전기/,"plug"]
+];
+const KEEP_HUE=["ext","tri","firstaid","towel"];   // 빨강·흰색 계열은 색상 변형 제외
+const ART={
+  cam:()=>`<rect x="60" y="46" width="80" height="48" rx="13" fill="url(#gd)"/><rect x="66" y="52" width="68" height="3" rx="1.5" fill="#fff" opacity=".18"/>
+    <circle cx="100" cy="72" r="18" fill="url(#gm)"/><circle cx="100" cy="72" r="14" fill="url(#gg)"/><circle cx="95" cy="67" r="3.5" fill="#fff" opacity=".85"/>
+    <circle cx="129" cy="56" r="2.6" fill="currentColor"/><rect x="95" y="94" width="10" height="12" rx="3" fill="url(#gd)"/><rect x="78" y="105" width="44" height="8" rx="4" fill="url(#gd)"/>`,
+  power:()=>`<rect x="62" y="40" width="76" height="9" rx="4.5" fill="url(#gm)"/><rect x="48" y="47" width="104" height="68" rx="13" fill="url(#gd)"/>
+    <rect x="58" y="57" width="52" height="24" rx="5" fill="#06121a"/><rect x="63" y="62" width="34" height="5" rx="2.5" fill="currentColor"/><rect x="63" y="72" width="22" height="4" rx="2" fill="currentColor" opacity=".5"/>
+    <path d="M129 56 l-11 19 h8 l-4 17 l15-23 h-9 z" fill="currentColor"/>
+    <circle cx="66" cy="99" r="6" fill="#06121a" stroke="#6a7592" stroke-width="2"/><circle cx="84" cy="99" r="6" fill="#06121a" stroke="#6a7592" stroke-width="2"/><circle cx="102" cy="99" r="6" fill="#06121a" stroke="#6a7592" stroke-width="2"/>`,
+  plug:()=>`<rect x="56" y="36" width="48" height="58" rx="11" fill="url(#gw)"/><rect x="66" y="47" width="28" height="7" rx="3.5" fill="#2a3144"/><rect x="66" y="60" width="28" height="7" rx="3.5" fill="#2a3144"/>
+    <rect x="66" y="76" width="16" height="4" rx="2" fill="currentColor"/><rect x="69" y="94" width="5" height="12" rx="1" fill="url(#gm)"/><rect x="86" y="94" width="5" height="12" rx="1" fill="url(#gm)"/>
+    <path d="M104 64 C140 64 142 112 114 114 S 128 122 150 112" stroke="#171c28" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="146" y="106" width="20" height="12" rx="4" fill="url(#gd)"/><rect x="150" y="109" width="8" height="3" rx="1.5" fill="currentColor"/>`,
+  screen:()=>`<rect x="36" y="32" width="128" height="78" rx="10" fill="url(#gd)"/><rect x="43" y="39" width="114" height="64" rx="6" fill="#06101a"/>
+    <path d="M43 90 Q78 62 108 76 T157 56 V103 H43Z" fill="currentColor" opacity=".25"/><circle cx="108" cy="73" r="5" fill="currentColor"/><circle cx="108" cy="73" r="10" fill="currentColor" opacity=".25"/>
+    <rect x="50" y="45" width="44" height="6" rx="3" fill="#fff" opacity=".65"/><rect x="50" y="56" width="26" height="4" rx="2" fill="#fff" opacity=".3"/>
+    <rect x="92" y="110" width="16" height="9" fill="url(#gm)"/><rect x="74" y="117" width="52" height="6" rx="3" fill="url(#gd)"/>`,
+  light:()=>`<circle cx="100" cy="72" r="50" fill="currentColor" opacity=".14"/><circle cx="100" cy="72" r="30" fill="currentColor" opacity=".26"/>
+    <path d="M88 52 q12 -20 24 0" stroke="url(#gm)" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="80" y="50" width="40" height="58" rx="10" fill="url(#gd)"/>
+    <rect x="87" y="58" width="26" height="42" rx="7" fill="currentColor"/><rect x="90" y="61" width="6" height="36" rx="3" fill="#fff" opacity=".45"/><rect x="80" y="106" width="40" height="7" rx="3.5" fill="url(#gm)"/>`,
+  mat:()=>`<polygon points="44,106 78,46 158,46 132,110" fill="url(#gd)"/><polygon points="54,100 82,52 150,52 128,104" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M70 90 L96 58 M92 96 L118 58 M114 100 L138 60 M66 70 L140 70" stroke="#fff" opacity=".1" stroke-width="3"/><polygon points="44,106 132,110 132,114 44,110" fill="#000" opacity=".4"/>`,
+  seat:()=>`<rect x="66" y="18" width="28" height="18" rx="9" fill="url(#gd)"/><rect x="62" y="32" width="38" height="70" rx="15" fill="url(#gd)" transform="rotate(-7 80 66)"/>
+    <rect x="68" y="92" width="74" height="26" rx="12" fill="url(#gd)"/><path d="M80 46 v38 M92 46 v38" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" transform="rotate(-7 80 66)"/>
+    <path d="M80 105 h52" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><rect x="70" y="94" width="68" height="3" rx="1.5" fill="#fff" opacity=".15"/>`,
+  tent:()=>`<path d="M26 118 L100 30 L174 118 Z" fill="currentColor"/><path d="M100 30 L174 118 H122 Z" fill="#000" opacity=".28"/><path d="M100 54 L126 118 H74 Z" fill="#0a0f18"/>
+    <path d="M100 30 V16" stroke="url(#gm)" stroke-width="3"/><path d="M100 16 l12 4 l-12 4z" fill="#fff"/><path d="M26 118 H174" stroke="#000" stroke-width="3" opacity=".4"/>`,
+  cooler:()=>`<path d="M78 52 v-10 h44 v10" stroke="url(#gm)" stroke-width="7" fill="none" stroke-linejoin="round"/><rect x="46" y="50" width="108" height="66" rx="10" fill="currentColor"/>
+    <rect x="46" y="50" width="108" height="20" rx="10" fill="#fff" opacity=".88"/><rect x="46" y="62" width="108" height="8" fill="#fff" opacity=".88"/><rect x="93" y="62" width="14" height="11" rx="3" fill="#1b2130"/>
+    <rect x="46" y="72" width="108" height="44" rx="0" fill="url(#gd)" opacity=".18"/><path d="M62 88 h76 M62 100 h50" stroke="#fff" opacity=".25" stroke-width="3" stroke-linecap="round"/>`,
+  table:()=>`<rect x="38" y="60" width="124" height="10" rx="5" fill="url(#gm)"/><path d="M62 70 L86 116 M138 70 L114 116 M86 70 L62 116 M114 70 L138 116" stroke="#9aa4b8" stroke-width="5" stroke-linecap="round"/>
+    <rect x="94" y="42" width="16" height="18" rx="3" fill="currentColor"/><rect x="96" y="44" width="4" height="14" rx="2" fill="#fff" opacity=".4"/><ellipse cx="102" cy="42" rx="8" ry="2.5" fill="#fff" opacity=".5"/>`,
+  bottle:()=>`<rect x="76" y="54" width="48" height="62" rx="13" fill="currentColor"/><rect x="83" y="60" width="9" height="50" rx="4.5" fill="#fff" opacity=".32"/>
+    <rect x="91" y="40" width="18" height="16" fill="url(#gd)"/><path d="M86 40 h30 v-8 h-30z" fill="url(#gd)"/><rect x="112" y="33" width="16" height="6" rx="3" fill="url(#gd)"/>
+    <rect x="84" y="74" width="34" height="26" rx="5" fill="#fff" opacity=".93"/><rect x="89" y="80" width="24" height="4" rx="2" fill="#2a3144"/><rect x="89" y="88" width="15" height="3" rx="1.5" fill="#2a3144" opacity=".6"/>`,
+  towel:()=>`<rect x="56" y="88" width="90" height="24" rx="9" fill="currentColor" opacity=".55"/><rect x="52" y="68" width="98" height="24" rx="9" fill="currentColor" opacity=".8"/>
+    <rect x="58" y="48" width="86" height="24" rx="9" fill="currentColor"/><path d="M64 58 h74 M60 78 h82" stroke="#fff" opacity=".28" stroke-width="2" stroke-dasharray="2 3"/>`,
+  ext:()=>`<rect x="76" y="46" width="48" height="72" rx="15" fill="url(#gr)"/><rect x="91" y="32" width="18" height="16" rx="3" fill="url(#gd)"/>
+    <path d="M92 36 h24 l9 9" stroke="#1b2130" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M110 38 q24 4 22 34" stroke="#171c28" stroke-width="4" fill="none"/>
+    <rect x="83" y="68" width="34" height="28" rx="4" fill="#fff"/><rect x="88" y="73" width="24" height="5" rx="2" fill="#e02f3b"/><rect x="88" y="82" width="16" height="3" rx="1.5" fill="#2a3144"/>`,
+  tri:()=>`<path d="M100 34 L156 114 H44 Z" fill="#ff5a3c"/><path d="M100 56 L136 106 H64 Z" fill="#fff" opacity=".95"/><path d="M100 34 L156 114 H128 Z" fill="#000" opacity=".15"/>
+    <rect x="97" y="68" width="6" height="20" rx="3" fill="#ff5a3c"/><circle cx="100" cy="96" r="3.6" fill="#ff5a3c"/>`,
+  tire:()=>{let s="";for(let a=0;a<5;a++)s+=`<path d="M100 74 V51" transform="rotate(${a*72} 100 74)"/>`;
+    return `<circle cx="100" cy="74" r="46" fill="#0e1118"/><circle cx="100" cy="74" r="43" fill="none" stroke="#262d3e" stroke-width="7" stroke-dasharray="4 4"/>
+    <circle cx="100" cy="74" r="30" fill="url(#gm)"/><circle cx="100" cy="74" r="24" fill="#2a3144"/><g stroke="url(#gm)" stroke-width="6" stroke-linecap="round">${s}</g>
+    <circle cx="100" cy="74" r="7" fill="currentColor"/><path d="M70 50 q14 -14 34 -14" stroke="#fff" opacity=".18" stroke-width="4" fill="none" stroke-linecap="round"/>`},
+  vac:()=>`<path d="M72 62 v-12 q0 -10 10 -10 h14 q10 0 10 10 v12" stroke="url(#gd)" stroke-width="9" fill="none"/><rect x="48" y="60" width="68" height="36" rx="15" fill="url(#gd)"/>
+    <rect x="114" y="72" width="44" height="14" rx="5" fill="url(#gm)"/><path d="M158 68 l12 -7 v34 l-12 -7z" fill="url(#gd)"/><rect x="54" y="72" width="16" height="11" rx="3" fill="currentColor"/>
+    <rect x="58" y="62" width="50" height="3" rx="1.5" fill="#fff" opacity=".2"/>`,
+  bag:()=>`<path d="M78 52 q22 -24 44 0" stroke="#3a4256" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="48" y="50" width="104" height="66" rx="13" fill="url(#gd)"/>
+    <path d="M48 76 H152" stroke="currentColor" stroke-width="3"/><rect x="93" y="71" width="14" height="10" rx="3" fill="currentColor"/><rect x="58" y="88" width="38" height="22" rx="6" fill="#fff" opacity=".08"/>
+    <rect x="56" y="56" width="88" height="3" rx="1.5" fill="#fff" opacity=".15"/>`,
+  sensor:()=>`<circle cx="100" cy="74" r="34" fill="url(#gd)"/><circle cx="100" cy="74" r="26" fill="#06101a"/><circle cx="100" cy="74" r="16" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="100" cy="74" r="5" fill="currentColor"/><path d="M76 54 q12 -16 32 -14" stroke="#fff" opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="92" y="108" width="16" height="8" rx="3" fill="url(#gm)"/>`,
+  wheel:()=>`<circle cx="100" cy="74" r="44" fill="none" stroke="url(#gd)" stroke-width="13"/><circle cx="100" cy="74" r="44" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>
+    <path d="M58 78 H87 M113 78 H142 M100 89 V116" stroke="#2a3144" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="76" r="14" fill="url(#gd)"/><rect x="96" y="26" width="8" height="9" fill="currentColor"/>`,
+  dongle:()=>`<rect x="66" y="56" width="64" height="38" rx="10" fill="url(#gd)"/><rect x="130" y="68" width="24" height="14" rx="2" fill="url(#gm)"/><rect x="136" y="72" width="12" height="6" fill="#2a3144"/>
+    <circle cx="80" cy="75" r="3.6" fill="currentColor"/><path d="M96 72 q8 -9 16 0 M100 78 q4 -5 8 0" stroke="#fff" opacity=".75" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="72" y="60" width="52" height="3" rx="1.5" fill="#fff" opacity=".18"/>`,
+  cable:()=>`<path d="M52 102 C44 54 100 44 102 80 S 62 120 122 108 S 150 78 150 70" stroke="#171c28" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M52 102 C44 54 100 44 102 80 S 62 120 122 108 S 150 78 150 70" stroke="currentColor" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>
+    <rect x="140" y="38" width="22" height="34" rx="8" fill="url(#gd)"/><circle cx="151" cy="53" r="7" fill="#06101a" stroke="currentColor" stroke-width="2"/><rect x="40" y="100" width="22" height="14" rx="4" fill="url(#gm)"/>`,
+  mount:()=>`<rect x="92" y="96" width="16" height="20" rx="4" fill="url(#gd)"/><rect x="82" y="112" width="36" height="7" rx="3.5" fill="url(#gd)"/>
+    <rect x="68" y="28" width="64" height="74" rx="11" fill="url(#gd)"/><rect x="73" y="33" width="54" height="64" rx="7" fill="#06101a"/>
+    <circle cx="100" cy="66" r="21" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M103 50 l-10 17 h8 l-4 15 l13 -20 h-8z" fill="currentColor"/>`,
+  wallbox:()=>`<rect x="62" y="28" width="72" height="70" rx="14" fill="url(#gw)"/><rect x="72" y="38" width="52" height="22" rx="5" fill="#06101a"/><rect x="77" y="44" width="30" height="5" rx="2.5" fill="currentColor"/>
+    <circle cx="98" cy="78" r="10" fill="#2a3144"/><circle cx="98" cy="78" r="4.5" fill="currentColor"/><path d="M134 78 C162 78 162 112 132 114" stroke="#171c28" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="118" y="106" width="22" height="14" rx="4" fill="url(#gd)"/>`,
+  strip:()=>`<path d="M26 104 Q100 56 174 104" stroke="currentColor" stroke-width="22" fill="none" stroke-linecap="round" opacity=".14"/><path d="M26 104 Q100 56 174 104" stroke="currentColor" stroke-width="9" fill="none" stroke-linecap="round" opacity=".5"/>
+    <path d="M26 104 Q100 56 174 104" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/><path d="M40 118 Q100 82 160 118" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+    <rect x="86" y="86" width="28" height="18" rx="5" fill="url(#gd)"/><circle cx="100" cy="95" r="3.4" fill="currentColor"/>`,
+  stars:()=>`<circle cx="100" cy="70" r="46" fill="#04070d" stroke="#2a3144" stroke-width="3"/><circle cx="100" cy="70" r="46" fill="currentColor" opacity=".12"/>
+    <g fill="#fff"><circle cx="78" cy="50" r="1.8"/><circle cx="118" cy="46" r="1.4"/><circle cx="130" cy="72" r="2"/><circle cx="90" cy="84" r="1.4"/><circle cx="68" cy="74" r="1.2"/><circle cx="108" cy="98" r="1.8"/><circle cx="102" cy="62" r="1.3"/><circle cx="82" cy="100" r="1.2"/></g>
+    <g fill="currentColor"><circle cx="116" cy="82" r="2.6"/><circle cx="92" cy="58" r="2.2"/><circle cx="126" cy="56" r="1.8"/></g><path d="M70 100 Q100 116 130 100" stroke="currentColor" stroke-width="2" fill="none" opacity=".5"/>`,
+  cam2:()=>`<rect x="36" y="46" width="68" height="42" rx="11" fill="url(#gd)"/><circle cx="68" cy="67" r="14" fill="url(#gm)"/><circle cx="68" cy="67" r="10.5" fill="url(#gg)"/><circle cx="64" cy="63" r="2.8" fill="#fff" opacity=".85"/>
+    <rect x="116" y="60" width="48" height="32" rx="9" fill="url(#gd)"/><circle cx="140" cy="76" r="10" fill="url(#gm)"/><circle cx="140" cy="76" r="7" fill="url(#gg)"/><path d="M104 74 H116" stroke="#171c28" stroke-width="3"/>
+    <circle cx="94" cy="54" r="2.4" fill="currentColor"/><rect x="62" y="88" width="12" height="12" rx="3" fill="url(#gd)"/>`,
+  rearcam:()=>`<rect x="76" y="86" width="48" height="10" rx="3" fill="url(#gd)"/><rect x="70" y="44" width="60" height="46" rx="11" fill="url(#gd)"/><circle cx="100" cy="67" r="16" fill="url(#gm)"/><circle cx="100" cy="67" r="12" fill="url(#gg)"/>
+    <g fill="currentColor"><circle cx="81" cy="53" r="2.2"/><circle cx="119" cy="53" r="2.2"/><circle cx="81" cy="81" r="2.2"/><circle cx="119" cy="81" r="2.2"/></g><circle cx="95" cy="62" r="3" fill="#fff" opacity=".8"/>`,
+  airbed:()=>`<rect x="38" y="52" width="124" height="56" rx="16" fill="currentColor" opacity=".92"/><path d="M68 54 v52 M100 54 v52 M132 54 v52" stroke="#000" opacity=".25" stroke-width="3"/>
+    <rect x="46" y="57" width="108" height="9" rx="4.5" fill="#fff" opacity=".28"/><circle cx="152" cy="64" r="4" fill="url(#gd)"/><rect x="38" y="98" width="124" height="10" rx="5" fill="#000" opacity=".25"/>`,
+  curtain:()=>`<rect x="36" y="28" width="128" height="5" rx="2.5" fill="url(#gm)"/><path d="M42 33 H158 V104 q-14.5 9 -29 0 q-14.5 -9 -29 0 q-14.5 9 -29 0 q-14.5 -9 -29 0 Z" fill="currentColor" opacity=".9"/>
+    <path d="M71 33 V108 M100 33 V104 M129 33 V108" stroke="#000" opacity=".22" stroke-width="3"/><g fill="url(#gm)"><circle cx="50" cy="31" r="3"/><circle cx="82" cy="31" r="3"/><circle cx="114" cy="31" r="3"/><circle cx="150" cy="31" r="3"/></g>`,
+  evbox:()=>`<rect x="44" y="40" width="64" height="58" rx="13" fill="url(#gd)"/><rect x="52" y="48" width="48" height="18" rx="4" fill="#06121a"/><rect x="57" y="54" width="28" height="5" rx="2.5" fill="currentColor"/>
+    <circle cx="60" cy="82" r="3.6" fill="currentColor"/><circle cx="72" cy="82" r="3.6" fill="currentColor" opacity=".5"/><circle cx="84" cy="82" r="3.6" fill="currentColor" opacity=".3"/>
+    <path d="M108 70 C142 70 142 104 126 106" stroke="#171c28" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="118" y="98" width="38" height="18" rx="7" fill="url(#gd)"/><rect x="150" y="102" width="14" height="10" rx="2" fill="url(#gm)"/>`,
+  v2l:()=>`<rect x="52" y="44" width="72" height="56" rx="13" fill="url(#gw)"/><circle cx="88" cy="72" r="21" fill="#e9edf5" stroke="#9aa4b8" stroke-width="2"/>
+    <rect x="78" y="64" width="4" height="13" rx="2" fill="#2a3144"/><rect x="94" y="64" width="4" height="13" rx="2" fill="#2a3144"/><circle cx="88" cy="85" r="2.6" fill="#2a3144"/>
+    <path d="M124 72 C152 72 152 108 128 110" stroke="#171c28" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="118" y="102" width="28" height="14" rx="5" fill="url(#gd)"/>
+    <path d="M62 50 l-5 9 h4 l-2 8 l7 -11 h-4z" fill="currentColor"/>`,
+  jump:()=>`<rect x="56" y="46" width="78" height="48" rx="12" fill="url(#gd)"/><rect x="56" y="46" width="78" height="13" rx="6.5" fill="currentColor"/><rect x="66" y="66" width="32" height="15" rx="3" fill="#06121a"/>
+    <rect x="70" y="70" width="18" height="4" rx="2" fill="currentColor"/><circle cx="116" cy="74" r="6" fill="#06121a" stroke="#6a7592" stroke-width="2"/>
+    <path d="M134 66 q24 0 24 28" stroke="#e02f3b" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M134 78 q14 0 14 26" stroke="#2b2f3a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M150 94 h16 l-8 16z" fill="#e02f3b"/><path d="M140 102 h16 l-8 16z" fill="#3a4050"/>`,
+  roofbox:()=>`<path d="M32 92 Q36 52 100 50 Q164 52 168 92 Z" fill="url(#gd)"/><path d="M50 78 Q70 60 112 58" stroke="#fff" opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M32 92 H168" stroke="currentColor" stroke-width="4"/><rect x="92" y="82" width="16" height="6" rx="2" fill="currentColor"/><rect x="50" y="94" width="8" height="14" fill="url(#gm)"/><rect x="142" y="94" width="8" height="14" fill="url(#gm)"/>
+    <rect x="34" y="108" width="132" height="6" rx="3" fill="url(#gm)"/>`,
+  stove:()=>`<rect x="46" y="84" width="108" height="26" rx="9" fill="url(#gm)"/><ellipse cx="100" cy="84" rx="32" ry="7" fill="#2a3144"/><path d="M82 82 q4 -12 9 0 q4 -12 9 0 q4 -12 9 0 q4 -12 9 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="72" y="42" width="56" height="34" rx="7" fill="url(#gd)"/><rect x="66" y="38" width="68" height="8" rx="4" fill="url(#gm)"/><rect x="58" y="56" width="16" height="6" rx="3" fill="url(#gm)"/><circle cx="100" cy="34" r="4" fill="url(#gd)"/><circle cx="64" cy="97" r="4" fill="currentColor"/>`,
+  firstaid:()=>`<path d="M80 52 q20 -22 40 0" stroke="#aab3c5" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="50" y="50" width="100" height="66" rx="13" fill="url(#gw)"/>
+    <rect x="93" y="62" width="14" height="42" rx="3" fill="#e02f3b"/><rect x="79" y="76" width="42" height="14" rx="3" fill="#e02f3b"/><rect x="56" y="56" width="88" height="3" rx="1.5" fill="#fff"/>`,
+  organizer:()=>`<path d="M40 60 H160 L150 114 H50 Z" fill="url(#gd)"/><path d="M100 60 V114 M45 88 H156" stroke="#0b0d12" stroke-width="4"/><path d="M40 60 H160" stroke="#fff" opacity=".22" stroke-width="3"/>
+    <circle cx="70" cy="74" r="7" fill="currentColor"/><rect x="110" y="70" width="32" height="9" rx="4" fill="currentColor" opacity=".7"/><circle cx="124" cy="100" r="8" fill="#fff" opacity=".3"/><rect x="58" y="96" width="30" height="10" rx="3" fill="#fff" opacity=".2"/>`,
+  card:()=>`<rect x="60" y="46" width="68" height="42" rx="7" fill="currentColor" opacity=".45" transform="rotate(-16 94 68)"/><rect x="66" y="52" width="68" height="42" rx="7" fill="currentColor" opacity=".75" transform="rotate(-5 100 73)"/>
+    <g transform="rotate(8 104 82)"><rect x="70" y="60" width="68" height="44" rx="7" fill="url(#gd)"/><rect x="78" y="72" width="14" height="10" rx="2" fill="url(#gm)"/><rect x="78" y="90" width="34" height="4" rx="2" fill="#fff" opacity=".4"/></g>`,
+  purifier:()=>`<path d="M62 58 q-9 12 0 24 M138 58 q9 12 0 24" stroke="currentColor" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><rect x="74" y="34" width="52" height="84" rx="17" fill="url(#gw)"/>
+    <ellipse cx="100" cy="40" rx="20" ry="5" fill="#2a3144"/><path d="M82 62 h36 M82 71 h36 M82 80 h36 M82 89 h36" stroke="#2a3144" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="106" r="4" fill="currentColor"/>`,
+  diffuser:()=>`<rect x="76" y="66" width="48" height="50" rx="13" fill="currentColor" opacity=".88"/><rect x="82" y="72" width="7" height="38" rx="3.5" fill="#fff" opacity=".35"/>
+    <rect x="76" y="52" width="48" height="17" rx="5" fill="#b98a55"/><path d="M82 58 h36 M82 63 h36" stroke="#7a5230" stroke-width="1.5"/><rect x="88" y="82" width="30" height="20" rx="4" fill="#fff" opacity=".92"/>
+    <path d="M103 86 q9 2 9 11 q-9 -2 -9 -11z" fill="currentColor"/>`,
+  jar:()=>`<rect x="62" y="70" width="76" height="46" rx="11" fill="url(#gd)"/><rect x="58" y="56" width="84" height="18" rx="8" fill="currentColor"/><path d="M66 62 h68" stroke="#fff" opacity=".3" stroke-width="2"/>
+    <rect x="72" y="82" width="56" height="24" rx="4" fill="#fff" opacity=".92"/><rect x="78" y="88" width="34" height="4" rx="2" fill="#2a3144"/><rect x="78" y="96" width="22" height="3" rx="1.5" fill="#2a3144" opacity=".6"/>`,
+  bucket:()=>`<path d="M60 58 Q100 14 140 58" stroke="url(#gm)" stroke-width="4" fill="none"/><path d="M58 62 H142 L132 116 H68 Z" fill="currentColor"/><ellipse cx="100" cy="62" rx="42" ry="8" fill="#0b0d12" opacity=".45"/>
+    <g fill="#fff" opacity=".9"><circle cx="84" cy="56" r="9"/><circle cx="102" cy="52" r="11"/><circle cx="120" cy="57" r="8"/></g><rect x="110" y="42" width="24" height="13" rx="4" fill="#ffd23f"/><path d="M70 74 L76 108" stroke="#fff" opacity=".3" stroke-width="5" stroke-linecap="round"/>`,
+  chain:()=>ART.tire()+`<circle cx="100" cy="74" r="44" fill="none" stroke="#e8c15a" stroke-width="3.5" stroke-dasharray="7 4"/><path d="M62 52 L138 96 M62 96 L138 52 M100 30 V118" stroke="#e8c15a" stroke-width="3" stroke-dasharray="6 4" opacity=".9"/>`,
+  hud:()=>`<path d="M52 24 H148 L160 82 H40 Z" fill="currentColor" opacity=".12" stroke="currentColor" stroke-width="1.5"/>
+    <text x="100" y="62" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">60</text><text x="100" y="76" text-anchor="middle" font-size="9" fill="currentColor" opacity=".8" font-family="Arial,sans-serif">km/h</text>
+    <path d="M96 92 L88 84 M104 92 L112 84" stroke="currentColor" opacity=".6" stroke-width="2"/><rect x="82" y="92" width="36" height="14" rx="5" fill="url(#gd)"/><path d="M28 112 Q100 90 172 112 V118 H28Z" fill="url(#gd)"/>`,
+  gauge:()=>`<circle cx="100" cy="74" r="42" fill="url(#gd)"/><circle cx="100" cy="74" r="34" fill="#06101a"/><path d="M72 96 A34 34 0 1 1 128 96" stroke="#2a3144" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M72 96 A34 34 0 0 1 98 40" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100 74 L117 55" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="74" r="5" fill="currentColor"/>`,
+  pillow:()=>`<path d="M54 58 Q54 36 78 36 H122 Q146 36 146 58 V86 Q146 112 122 112 Q108 112 108 96 V74 H92 V96 Q92 112 78 112 Q54 112 54 86Z" fill="currentColor"/>
+    <path d="M64 58 Q64 46 78 46 H122 Q136 46 136 58" stroke="#fff" opacity=".4" stroke-width="2" stroke-dasharray="3 3" fill="none"/><path d="M66 60 Q66 50 80 48" stroke="#fff" opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  obd:()=>`<rect x="68" y="28" width="64" height="28" rx="9" fill="url(#gd)"/><circle cx="82" cy="42" r="3.6" fill="currentColor"/><rect x="94" y="38" width="28" height="8" rx="4" fill="#fff" opacity=".25"/>
+    <path d="M60 54 H140 L128 98 H72 Z" fill="url(#gd)"/><g fill="#d6ad4f">${Array.from({length:8},(_,i)=>`<rect x="${76+i*6.6}" y="64" width="4" height="7" rx="1"/><rect x="${78+i*6.4}" y="78" width="4" height="7" rx="1"/>`).join("")}</g>`,
+  hammer:()=>`<g transform="rotate(-28 100 80)"><rect x="92" y="52" width="16" height="66" rx="7" fill="currentColor"/><path d="M96 70 v40 M104 70 v40" stroke="#000" opacity=".2" stroke-width="2"/>
+    <rect x="70" y="36" width="56" height="20" rx="5" fill="url(#gm)"/><path d="M126 40 l18 6 l-18 10z" fill="url(#gm)"/><rect x="94" y="104" width="12" height="5" fill="#06101a"/></g>`,
+  pwgun:()=>`<path d="M62 64 q-24 0 -24 22 q0 22 34 24" stroke="#171c28" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="58" y="46" width="74" height="28" rx="13" fill="url(#gd)"/>
+    <path d="M78 72 h22 l-6 38 h-22z" fill="url(#gd)"/><path d="M104 74 q8 8 -2 16" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="130" y="54" width="34" height="11" rx="4" fill="url(#gm)"/><path d="M166 59 l14 -9 M166 59 h16 M166 59 l14 9" stroke="currentColor" stroke-width="2.5" opacity=".8" stroke-linecap="round"/><rect x="76" y="108" width="26" height="9" rx="3" fill="currentColor"/>`,
+  inflator:()=>`<rect x="56" y="60" width="68" height="44" rx="15" fill="url(#gd)"/><circle cx="82" cy="82" r="15" fill="#06101a" stroke="url(#gm)" stroke-width="3.5"/><path d="M82 82 L91 73" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="82" cy="82" r="2.5" fill="#fff"/><rect x="102" y="70" width="16" height="9" rx="3" fill="currentColor"/><path d="M124 82 q32 -4 32 -26" stroke="#171c28" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="148" y="38" width="16" height="22" rx="4" fill="url(#gm)"/>`
+};
+function art(p){
+  const k=(KINDS.find(([r])=>r.test(p.n))||[0,"sensor"])[1];
+  const hue=KEEP_HUE.includes(k)?0:((p.id*53)%70)-35;   // 같은 종류도 색감이 조금씩 다르게
+  return `<svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" style="color:${ACC[p.c]||"#22d3ee"}" role="img" aria-label="${p.n}">
+    <rect width="200" height="150" fill="url(#bgS)"/><ellipse cx="100" cy="124" rx="62" ry="8" fill="#000" opacity=".4"/><g style="filter:hue-rotate(${hue}deg)">${ART[k]()}</g></svg>`;
+}
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase(), s=$("#sort").value;
+  const all=PRODUCTS.filter(p=>(cat==="전체"||p.c===cat)&&(type==="all"||p.t==="ev")&&(!q||(p.n+p.c).toLowerCase().includes(q)));
+  all.sort((a,b)=>s==="low"?a.p-b.p:s==="high"?b.p-a.p:b.pop-a.pop);
+  const shown=all.slice(0,limit);
+  $("#result").textContent=all.length>shown.length?`상품 ${all.length}개 중 ${shown.length}개 표시`:`상품 ${all.length}개`;
+  $("#more").style.display=all.length>shown.length?"inline-block":"none";
+  const g=$("#grid"); g.innerHTML="";
+  if(!all.length){
+    const m=document.createElement("div"); m.className="empty";
+    m.textContent=q?`'${$("#q").value.trim()}'에 맞는 상품이 없어요. 다른 검색어나 카테고리를 선택해 보세요.`:"이 조건에 맞는 상품이 없어요.";
+    g.append(m);return;
+  }
+  shown.forEach(p=>{
+    const d=document.createElement("div"); d.className="p";
+    d.innerHTML=`<div class="img">${p.tag?`<span class="badge">${p.tag}</span>`:""}${p.t==="ev"?'<span class="ev">EV</span>':""}${art(p)}<img src="images/${p.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      <div class="info"><h3>${p.n}</h3><div class="meta">${p.c}</div>
+      <div class="price">${won(p.p)}${p.o?`<s>${won(p.o)}</s>`:""}</div>
+      <button class="add">장바구니 담기</button>
+      <button class="cmp">💰 다른 사이트와 가격 비교</button></div>`;
+    d.querySelector(".add").onclick=()=>add(p.id);
+    d.querySelector(".cmp").onclick=()=>openCmp(p.id);
+    g.append(d);
+  });
+}
+function save(){store("carcart",cart);drawCart()}
+function add(id){cart[id]=(cart[id]||0)+1;save();toast("장바구니에 담았어요")}
+function totals(){
+  const sub=Object.entries(cart).reduce((s,[id,q])=>{const p=PRODUCTS.find(x=>x.id==id);return s+(p?p.p*q:0)},0);
+  const ship=sub===0||sub>=FREE?0:SHIP; return {sub,ship,tot:sub+ship};
+}
+function drawCart(){
+  const box=$("#items"); box.innerHTML="";
+  Object.keys(cart).forEach(id=>{ if(!PRODUCTS.find(x=>x.id==id)) delete cart[id]; });
+  const ids=Object.keys(cart);
+  $("#cnt").textContent=ids.reduce((s,i)=>s+cart[i],0);
+  if(!ids.length) box.innerHTML='<div class="empty">장바구니가 비어 있어요</div>';
+  ids.forEach(id=>{
+    const p=PRODUCTS.find(x=>x.id==id), d=document.createElement("div"); d.className="it";
+    d.innerHTML=`<div class="e">${p.e}</div><div><b>${p.n}</b><div class="qty"><button data-d="-1">−</button><span>${cart[id]}</span><button data-d="1">+</button></div></div><div><b>${won(p.p*cart[id])}</b></div>`;
+    d.querySelectorAll("button").forEach(b=>b.onclick=()=>{cart[id]+=+b.dataset.d; if(cart[id]<=0) delete cart[id]; save()});
+    box.append(d);
+  });
+  const t=totals(); $("#sub").textContent=won(t.sub); $("#ship").textContent=t.ship?won(t.ship):"무료"; $("#tot").textContent=won(t.tot);
+}
+const openCart=v=>{$("#drawer").classList.toggle("open",v);$("#scrim").classList.toggle("on",v)};
+$("#openCart").onclick=()=>openCart(true); $("#closeCart").onclick=()=>openCart(false); $("#scrim").onclick=()=>openCart(false);
+function calcFinal(){
+  const coupon=$("#cp").value.trim().toUpperCase()==="DRIVE10";
+  const t=totals(); return {coupon,final:coupon?Math.round(t.sub*.9)+t.ship:t.tot};
+}
+function showTotal(){const r=calcFinal();$("#mt").textContent=won(r.final)+(r.coupon?" (10% 할인 적용)":"")}
+$("#cp").oninput=showTotal;
+$("#checkout").onclick=()=>{
+  if(!Object.keys(cart).length) return toast("장바구니가 비었어요");
+  showTotal(); $("#modal").classList.add("on");
+};
+$("#cancel").onclick=()=>$("#modal").classList.remove("on");
+$("#order").onsubmit=e=>{
+  e.preventDefault();
+  const {coupon,final}=calcFinal();
+  alert(`${$("#nm").value}님, 주문이 접수되었어요!\n결제금액: ${won(final)}${coupon?" (10% 쿠폰 적용)":""}\n\n※ 데모 사이트라 실제 결제·배송은 되지 않습니다.`);
+  cart={}; save(); $("#modal").classList.remove("on"); openCart(false); e.target.reset();
+};
+/* ===== 가격 비교 ===== */
+const STORES=[
+  ["네이버쇼핑","https://search.shopping.naver.com/search/all?query=",1.06],
+  ["쿠팡","https://www.coupang.com/np/search?q=",1.04],
+  ["다나와","https://search.danawa.com/dsearch.php?query=",1.05],
+  ["11번가","https://search.11st.co.kr/Search.tmall?kwd=",1.09],
+  ["아마존(해외직구)","https://www.amazon.com/s?k=",1.12]
+];
+let mine={};
+try{mine=JSON.parse(localStorage.getItem("carcmp")||"{}")}catch(e){mine={}}
+let curId=null;
+const sample=(p,i)=>Math.round(p.p*STORES[i][2]/100)*100;   // 예시값
+const getPrice=(p,i)=>{const v=mine[p.id+"_"+i];return v!==undefined?v:sample(p,i)};
+function openCmp(id){curId=id;drawCmp();$("#cmodal").classList.add("on")}
+function drawCmp(){
+  const p=PRODUCTS.find(x=>x.id===curId); $("#ctitle").textContent="💰 "+p.n;
+  const rows=STORES.map((s,i)=>({name:s[0],url:s[1]+encodeURIComponent(p.n),price:getPrice(p,i),i,edited:mine[p.id+"_"+i]!==undefined}));
+  const all=[{name:"AUTOVERSE (우리)",price:p.p,me:true},...rows];
+  const min=Math.min(...all.map(r=>r.price));
+  const tb=$("#cbody"); tb.innerHTML="";
+  all.forEach(r=>{
+    const tr=document.createElement("tr");
+    if(r.me) tr.className="me"; if(r.price===min) tr.classList.add("best");
+    const diff=r.price-p.p;
+    const dtxt=r.me?"기준":diff===0?"동일":diff>0?`<span class="down">우리가 ${won(diff)} 저렴</span>`:`<span class="up">${won(-diff)} 더 저렴</span>`;
+    tr.innerHTML=`<td>${r.name}${r.price===min?" 🏆":""}${!r.me&&!r.edited?' <span class="note">(예시)</span>':""}</td>
+      <td>${r.me?won(r.price):`<input type="number" min="0" step="100" value="${r.price}">`}</td>
+      <td>${dtxt}</td><td>${r.me?"-":`<a href="${r.url}" target="_blank" rel="noopener noreferrer">검색 ↗</a>`}</td>`;
+    if(!r.me) tr.querySelector("input").onchange=e=>{
+      const v=parseInt(e.target.value,10);
+      if(v>0) mine[p.id+"_"+r.i]=v; else delete mine[p.id+"_"+r.i];   // 0·빈칸은 입력 취소(예시값 복귀)
+      store("carcmp",mine); drawCmp();
+    };
+    tb.append(tr);
+  });
+  const cheaper=rows.filter(r=>r.price>0&&r.price<p.p).sort((a,b)=>a.price-b.price)[0];
+  $("#verdict").textContent = cheaper
+    ? `더 싼 곳: ${cheaper.name} (${won(p.p-cheaper.price)} 저렴)`
+    : rows.some(r=>r.edited)
+      ? "✅ 입력하신 가격 기준으로 AUTOVERSE가 최저가예요!"
+      : "✅ 예시 가격 기준 AUTOVERSE가 최저가예요 (실제 가격은 검색 링크로 확인하세요)";
+}
+$("#cclose").onclick=()=>$("#cmodal").classList.remove("on");
+$("#creset").onclick=()=>{Object.keys(mine).filter(k=>k.startsWith(curId+"_")).forEach(k=>delete mine[k]);store("carcmp",mine);drawCmp()};
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1500)}
+$("#q").oninput=()=>{limit=12;render()}; $("#sort").onchange=()=>{limit=12;render()};
+$("#more").onclick=()=>{limit+=12;render()};
+/* 팝업: ESC 키 / 바깥 클릭으로 닫기 */
+const closeAll=()=>{["#modal","#cmodal"].forEach(s=>$(s).classList.remove("on"));openCart(false)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+["#modal","#cmodal"].forEach(s=>$(s).addEventListener("click",e=>{if(e.target===e.currentTarget)closeAll()}));
+render(); drawCart();
+</script>
+</body>
+</html>
